@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="A modern weather dashboard with live weather, hourly forecasts and a 7-day forecast.">
+
+    <meta name="theme-color" content="#0B1220">
+
+    <title>BWA | Weather Dashboard</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="app.js" defer></script>
+</head>
+
+<body>
+
+    <div class="app-shell">
+
+        <!-- SIDEBAR -->
+
+        <aside class="sidebar">
+
+            <a href="#" class="brand">
+                <span class="brand-icon">✦</span>
+                <span>BWA</span>
+            </a>
+
+            <div class="sidebar-label">MENU</div>
+
+            <nav class="side-nav">
+
+                <a href="#overview" class="nav-link active">
+                    <span>◈</span> Overview
+                </a>
+
+                <a href="#hourly" class="nav-link">
+                    <span>◷</span> Hourly Forecast
+                </a>
+
+                <a href="#weekly" class="nav-link">
+                    <span>▦</span> 7-Day Forecast
+                </a>
+
+                <a href="#details" class="nav-link">
+                    <span>◉</span> Weather Details
+                </a>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+
+                <div class="sidebar-note">
+                    <span class="note-icon">☁</span>
+
+                    <h3>Stay prepared.</h3>
+
+                    <p>
+                        Check your local weather
+                        before planning your day.
+                    </p>
+                </div>
+
+                <p class="sidebar-credit">
+                    Powered by Open-Meteo
+                </p>
+
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+
+        <main class="main-content">
+
+            <!-- TOP BAR -->
+
+            <header class="topbar">
+
+                <div>
+                    <p class="eyebrow">WEATHER DASHBOARD</p>
+                    <h1>Good day, Explorer.</h1>
+                </div>
+
+                <div class="topbar-actions">
+
+                    <button id="unit-toggle" class="unit-button" type="button">
+                        °C
+                    </button>
+
+                    <button id="location-button" class="location-button" type="button">
+                        ⌖ My Location
+                    </button>
+
+                </div>
+
+            </header>
+
+
+            <!-- SEARCH -->
+
+            <section class="search-section">
+
+                <form id="search-form">
+
+                    <span class="search-icon">⌕</span>
+
+                    <input type="text" id="city-input" placeholder="Search any city worldwide..." autocomplete="off"
+                        value="Rajshahi" required>
+
+                    <button type="submit" id="search-button">
+                        Search
+                    </button>
+
+                </form>
+
+                <div class="recent-searches">
+                    <span>Recent:</span>
+                    <div id="recent-list"></div>
+                </div>
+
+                <p id="status" role="status" aria-live="polite">
+                    Loading weather information...
+                </p>
+
+            </section>
+
+
+            <!-- WEATHER OVERVIEW -->
+
+            <section id="overview" class="hero-grid">
+
+                <article class="hero-weather card">
+
+                    <div class="hero-top">
+
+                        <div>
+                            <span class="section-tag">
+                                CURRENT WEATHER
+                            </span>
+
+                            <h2 id="city-name">Rajshahi</h2>
+
+                            <p id="country-name">
+                                Bangladesh
+                            </p>
+                        </div>
+
+                        <span id="current-date" class="date-label">
+                            Today
+                        </span>
+
+                    </div>
+
+
+                    <div class="current-weather">
+
+                        <div>
+                            <div id="current-temp" class="temperature">
+                                --°
+                            </div>
+
+                            <h3 id="weather-description">
+                                Loading...
+                            </h3>
+
+                            <p class="feels-text">
+                                Feels like
+                                <strong id="feels-like">--°</strong>
+                            </p>
+                        </div>
+
+                        <div class="weather-symbol" id="weather-icon">
+                            ☀️
+                        </div>
+
+                    </div>
+
+
+                    <div class="hero-footer">
+
+                        <div>
+                            <span>↑</span>
+                            H: <strong id="today-high">--°</strong>
+                        </div>
+
+                        <div>
+                            <span>↓</span>
+                            L: <strong id="today-low">--°</strong>
+                        </div>
+
+                        <div>
+                            <span>☂</span>
+                            Rain: <strong id="rain-chance">--%</strong>
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <!-- AIR QUALITY CARD -->
+
+                <article class="air-card card">
+
+                    <div class="card-heading">
+                        <div>
+                            <span class="section-tag">
+                                ENVIRONMENT
+                            </span>
+
+                            <h2>Air Quality</h2>
+                        </div>
+
+                        <span class="card-icon">◉</span>
+                    </div>
+
+                    <div class="aqi-number" id="aqi-value">
+                        --
+                    </div>
+
+                    <h3 id="aqi-label">
+                        Loading...
+                    </h3>
+
+                    <p id="aqi-message">
+                        Checking air quality information.
+                    </p>
+
+                    <div class="aqi-bar">
+                        <div id="aqi-progress"></div>
+                    </div>
+
+                    <div class="aqi-scale">
+                        <span>Good</span>
+                        <span>Moderate</span>
+                        <span>Poor</span>
+                    </div>
+
+                </article>
+
+            </section>
+
+
+            <!-- HOURLY FORECAST -->
+
+            <section id="hourly" class="content-section card">
+
+                <div class="section-header">
+
+                    <div>
+                        <span class="section-tag">
+                            NEXT 24 HOURS
+                        </span>
+
+                        <h2>Hourly Forecast</h2>
+                    </div>
+
+                    <span class="small-label">
+                        Temperature
+                    </span>
+
+                </div>
+
+                <div id="hourly-forecast" class="hourly-list">
+
+                    <p>Loading hourly forecast...</p>
+
+                </div>
+
+            </section>
+
+
+            <!-- WEEKLY FORECAST -->
+
+            <section id="weekly" class="content-section card">
+
+                <div class="section-header">
+
+                    <div>
+                        <span class="section-tag">
+                            UPCOMING WEATHER
+                        </span>
+
+                        <h2>7-Day Forecast</h2>
+                    </div>
+
+                    <span class="small-label">
+                        Daily overview
+                    </span>
+
+                </div>
+
+                <div id="weekly-forecast" class="weekly-list">
+
+                    <p>Loading weekly forecast...</p>
+
+                </div>
+
+            </section>
+
+
+            <!-- WEATHER DETAILS -->
+
+            <section id="details" class="content-section">
+
+                <div class="section-header">
+                    <div>
+                        <span class="section-tag">
+                            WEATHER INFORMATION
+                        </span>
+
+                        <h2>Today's Highlights</h2>
+                    </div>
+                </div>
+
+
+                <div class="details-grid">
+
+                    <article class="detail-card card">
+
+                        <div class="detail-heading">
+                            <span>💧</span>
+                            <p>Humidity</p>
+                        </div>
+
+                        <h2 id="humidity">--%</h2>
+
+                        <p class="detail-description">
+                            Relative humidity
+                        </p>
+
+                    </article>
+
+
+                    <article class="detail-card card">
+
+                        <div class="detail-heading">
+                            <span>💨</span>
+                            <p>Wind Speed</p>
+                        </div>
+
+                        <h2 id="wind-speed">-- km/h</h2>
+
+                        <p class="detail-description">
+                            Current wind speed
+                        </p>
+
+                    </article>
+
+
+                    <article class="detail-card card">
+
+                        <div class="detail-heading">
+                            <span>☀️</span>
+                            <p>UV Index</p>
+                        </div>
+
+                        <h2 id="uv-index">--</h2>
+
+                        <p id="uv-description" class="detail-description">
+                            UV exposure
+                        </p>
+
+                    </article>
+
+
+                    <article class="detail-card card">
+
+                        <div class="detail-heading">
+                            <span>🌅</span>
+                            <p>Sunrise</p>
+                        </div>
+
+                        <h2 id="sunrise">--:--</h2>
+
+                        <p class="detail-description">
+                            Today's sunrise
+                        </p>
+
+                    </article>
+
+
+                    <article class="detail-card card">
+
+                        <div class="detail-heading">
+                            <span>🌇</span>
+                            <p>Sunset</p>
+                        </div>
+
+                        <h2 id="sunset">--:--</h2>
+
+                        <p class="detail-description">
+                            Today's sunset
+                        </p>
+
+                    </article>
+
+
+                    <article class="detail-card card">
+
+                        <div class="detail-heading">
+                            <span>🌧️</span>
+                            <p>Precipitation</p>
+                        </div>
+
+                        <h2 id="precipitation">-- mm</h2>
+
+                        <p class="detail-description">
+                            Current precipitation
+                        </p>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+
+            <!-- FOOTER -->
+
+            <footer class="footer">
+
+                <p>
+                    © <span id="year"></span> BWA Weather Dashboard.
+                    Built by Borson.
+                </p>
+
+                <p>
+                    Weather data:
+                    <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">
+                        Open-Meteo
+                    </a>
+                </p>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+</body>
+
+</html>
